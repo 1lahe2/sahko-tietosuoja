@@ -17,15 +17,21 @@
 <body>
 
 <h1>Sahko – tietosuojaseloste</h1>
-<p class="meta">Voimassa 10.11.2026 alkaen · Julkaisija: VatiSoft</p>
+<p class="meta">Voimassa 27.12.2026 alkaen · Julkaisija: VatiSoft</p>
 
-<p>Sahko on Android-sovellus, joka näyttää pörssisähkön hinnan. Sovellus ei kerää, tallenna palvelimelle eikä jaa käyttäjistään henkilötietoja.</p>
+<p>Sahko on Android-sovellus, joka näyttää pörssisähkön hinnan. VatiSoft ei tallenna palvelimelle, myy eikä käytä seurantaan sovelluksen käyttäjien henkilötietoja.</p>
 
 <h2>Mitä tietoja sovellus käsittelee</h2>
-<p>Sovellus tallentaa vain puhelimeen asetukset, jotka käyttäjä itse antaa: hinta-alueen, lisähinnan, hintarajat ja ilmoitusasetukset, sekä haetut sähkön hinnat. Tiedot pysyvät puhelimessa. Jos käyttäjä on ottanut käyttöön Androidin varmuuskopioinnin, Android voi varmuuskopioida nämä asetukset käyttäjän omaan Google-tiliin. Kehittäjä ei näe niitä.</p>
+<p>Sovellus tallentaa vain puhelimeen asetukset, jotka käyttäjä itse antaa: hinta-alueen, lisähinnan, hintarajat, ilmoitusasetukset ja ulkoasun, sekä haetut hinta-, ennuste-, valuuttakurssi- ja tuotantotiedot. Tiedot pysyvät puhelimessa. Jos käyttäjä on ottanut käyttöön Androidin varmuuskopioinnin, Android voi varmuuskopioida nämä asetukset käyttäjän omaan Google-tiliin. Kehittäjä ei näe niitä.</p>
 
-<h2>Hintojen haku</h2>
-<p>Sovellus hakee sähkön hinnat ENTSO-E Transparency Platformista (web-api.tp.entsoe.eu) salatulla HTTPS-yhteydellä. Pyynnössä lähetetään vain valittu hinta-alue ja aikaväli. Pyyntö ei sisällä käyttäjän henkilötietoja. Kuten kaikissa verkkoyhteyksissä, ENTSO-E:n palvelin näkee puhelimen IP-osoitteen. Sen käsittelystä vastaa ENTSO-E oman tietosuojakäytäntönsä mukaisesti.</p>
+<h2>Tietojen haku verkosta</h2>
+<p>Sovellus hakee sähkön hinnat, hintaennusteen, valuuttakurssit ja sähköntuotannon tiedot VatiSoftin omalta välipalvelimelta (sahko-valipalvelin.vatisoft.workers.dev) salatulla HTTPS-yhteydellä. Välipalvelin hakee tiedot alkuperäisistä lähteistä kaikkien käyttäjien puolesta, joten lähteet eivät näe yksittäisiä käyttäjiä.</p>
+<p>Pyynnössä lähetetään enintään valittu hinta-alue, esimerkiksi FI. Siinä ei lähetetä nimeä, sähköpostiosoitetta, laitetunnistetta eikä sovelluksen muita asetuksia.</p>
+<p><strong>IP-osoite.</strong> Kuten kaikissa verkkoyhteyksissä, palvelin saa puhelimen IP-osoitteen, jotta se voi vastata. Välipalvelin toimii Cloudflaren palvelussa, ja Cloudflare käsittelee IP-osoitetta yhteyden välittämiseksi ja palvelunsa suojaamiseksi <a href="https://www.cloudflare.com/privacypolicy/">tietosuojakäytäntönsä</a> mukaisesti. VatiSoft ei tallenna IP-osoitteita, ja välipalvelimen pyyntölokit ovat pois käytöstä.</p>
+<p><strong>Varayhteydet.</strong> Jos välipalvelin ei vastaa, sovellus voi hakea hinnat suoraan ENTSO-E Transparency Platformista (web-api.tp.entsoe.eu) ja valuuttakurssit suoraan Euroopan keskuspankilta (www.ecb.europa.eu). Silloin kyseinen palvelin näkee puhelimen IP-osoitteen ja käsittelee sitä oman tietosuojakäytäntönsä mukaisesti. ENTSO-E:lle lähetetään vain hinta-alue ja aikaväli.</p>
+
+<h2>Google Play</h2>
+<p>Sovelluksen päivitykset ja arvostelupyyntö toimivat Google Playn kautta. Google käsittelee niihin liittyviä tietoja <a href="https://policies.google.com/privacy">oman tietosuojakäytäntönsä</a> mukaisesti. Kirjoittamasi arvostelu näkyy julkisesti Google Playssa.</p>
 
 <h2>Mitä sovellus ei tee</h2>
 <ul>
@@ -33,12 +39,12 @@
   <li>Ei mainoksia</li>
   <li>Ei analytiikkaa eikä käytön seurantaa</li>
   <li>Ei sijaintitietoja, yhteystietoja, kuvia eikä muita puhelimen tietoja</li>
-  <li>Ei tietojen myyntiä tai luovuttamista kolmansille osapuolille</li>
+  <li>Ei tietojen myyntiä eikä luovuttamista markkinointiin</li>
 </ul>
 
 <h2>Käyttöoikeudet</h2>
 <ul>
-  <li><strong>Internet ja verkon tila:</strong> hintojen hakuun</li>
+  <li><strong>Internet ja verkon tila:</strong> hintojen ja muiden sähkötietojen hakuun</li>
   <li><strong>Ilmoitukset:</strong> vain jos käyttäjä ottaa hintailmoitukset käyttöön</li>
   <li><strong>Hälytykset ja muistutukset:</strong> widgetin hinta vaihtuu tasan vartin vaihtuessa. Lupa ei soita hälytyksiä.</li>
   <li><strong>Käynnistys:</strong> widgetin päivitys jatkuu puhelimen uudelleenkäynnistyksen jälkeen</li>
@@ -53,16 +59,22 @@
 <hr>
 
 <h1 lang="en">Sahko – Privacy Policy</h1>
-<p class="meta" lang="en">Effective from 10 November 2026 · Publisher: VatiSoft</p>
+<p class="meta" lang="en">Effective from 27 December 2026 · Publisher: VatiSoft</p>
 
 <div lang="en">
-<p>Sahko is an Android app that shows day-ahead electricity prices. The app does not collect, store on any server, or share personal data about its users.</p>
+<p>Sahko is an Android app that shows day-ahead electricity prices. VatiSoft does not store personal data about the app's users on any server, sell it, or use it for tracking.</p>
 
 <h2>What data the app handles</h2>
-<p>The app stores only on the phone the settings the user enters (price area, extra charge, price limits and notification settings) and the electricity prices it has fetched. This data stays on the phone. If the user has enabled Android backup, Android may back up these settings to the user's own Google account. The developer cannot see them.</p>
+<p>The app stores only on the phone the settings the user enters (price area, extra charge, price limits, notification settings and appearance) and the price, forecast, exchange rate and production data it has fetched. This data stays on the phone. If the user has enabled Android backup, Android may back up these settings to the user's own Google account. The developer cannot see them.</p>
 
-<h2>Fetching prices</h2>
-<p>The app fetches electricity prices from the ENTSO-E Transparency Platform (web-api.tp.entsoe.eu) over encrypted HTTPS. The request contains only the selected price area and time range, and no personal data. As with any network connection, ENTSO-E's server sees the phone's IP address; ENTSO-E handles it under its own privacy policy.</p>
+<h2>Fetching data online</h2>
+<p>The app fetches electricity prices, the price forecast, exchange rates and electricity production data from VatiSoft's own relay server (sahko-valipalvelin.vatisoft.workers.dev) over encrypted HTTPS. The relay server fetches the data from the original sources on behalf of all users, so the sources do not see individual users.</p>
+<p>A request contains at most the selected price area, for example FI. It does not contain a name, email address, device identifier or any other app settings.</p>
+<p><strong>IP address.</strong> As with any network connection, the server receives the phone's IP address so that it can respond. The relay server runs on Cloudflare, which processes the IP address to deliver the connection and protect its service under its <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>. VatiSoft does not store IP addresses, and request logs on the relay server are turned off.</p>
+<p><strong>Fallback connections.</strong> If the relay server does not respond, the app may fetch prices directly from the ENTSO-E Transparency Platform (web-api.tp.entsoe.eu) and exchange rates directly from the European Central Bank (www.ecb.europa.eu). That server then sees the phone's IP address and handles it under its own privacy policy. Only the price area and time range are sent to ENTSO-E.</p>
+
+<h2>Google Play</h2>
+<p>App updates and the review prompt work through Google Play. Google handles the related data under its <a href="https://policies.google.com/privacy">own privacy policy</a>. Any review you write is public on Google Play.</p>
 
 <h2>What the app does not do</h2>
 <ul>
@@ -70,12 +82,12 @@
   <li>No advertising</li>
   <li>No analytics or usage tracking</li>
   <li>No access to location, contacts, photos or other phone data</li>
-  <li>No selling or sharing of data with third parties</li>
+  <li>No selling of data or sharing it for marketing</li>
 </ul>
 
 <h2>Permissions</h2>
 <ul>
-  <li><strong>Internet and network state:</strong> to fetch prices</li>
+  <li><strong>Internet and network state:</strong> to fetch prices and other electricity data</li>
   <li><strong>Notifications:</strong> only if the user turns on price alerts</li>
   <li><strong>Alarms &amp; reminders:</strong> so the widget price changes exactly when the 15-minute period changes. The permission does not ring alarms.</li>
   <li><strong>Run at startup:</strong> so widget updates continue after the phone restarts</li>
